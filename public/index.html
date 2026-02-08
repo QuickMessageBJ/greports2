@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reporte RAC</title>
+  <style>
+    :root {
+      --bg1: #020617;
+      --bg2: #0b1535;
+      --card: rgba(15, 23, 42, 0.88);
+      --card-border: #1e2b4a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --input-bg: #071226;
+      --input-border: #2a3c60;
+      --btn-green: #2ac15f;
+      --btn-green-hover: #20ad53;
+      --btn-secondary: #22304a;
+      --btn-secondary-hover: #2a3b5c;
+      --ok: #72f3a2;
+      --error: #ff7d7d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 50% 10%, rgba(20, 50, 130, 0.28), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+      backdrop-filter: blur(6px);
+    }
+
+    .title {
+      margin: 0 0 8px;
+      font-size: 56px;
+      line-height: 1.03;
+      letter-spacing: 0.2px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .small-subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"] {
+      width: 100%;
+      height: 56px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4d77c7;
+      box-shadow: 0 0 0 3px rgba(77, 119, 199, 0.20);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      height: 54px;
+      padding: 0 16px;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .05s ease, background .2s ease, opacity .2s ease;
+    }
+
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--btn-green);
+      color: #052e16;
+    }
+    .btn-primary:hover { background: var(--btn-green-hover); }
+
+    .btn-secondary {
+      background: var(--btn-secondary);
+      color: var(--text);
+      border: 1px solid #334767;
+      min-width: 120px;
+    }
+    .btn-secondary:hover { background: var(--btn-secondary-hover); }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .msg {
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .ok { color: var(--ok); }
+    .error { color: var(--error); }
+
+    .hidden { display: none; }
+
+    @media (max-width: 900px) {
+      .card { max-width: 700px; padding: 22px; }
+      .title { font-size: 44px; }
+      .subtitle { font-size: 20px; }
+      .small-subtitle { font-size: 18px; }
+    }
+
+    @media (max-width: 640px) {
+      .card { max-width: 100%; padding: 18px; }
+      .title { font-size: 34px; }
+      .subtitle { font-size: 18px; }
+      .small-subtitle { font-size: 16px; }
+      label { font-size: 16px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+      .actions { flex-direction: column; }
+      button { font-size: 20px; height: 50px; }
+      .btn-secondary { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="loginCard" class="card hidden">
+    <h1 class="title">Acceso</h1>
+    <p class="small-subtitle">Inicia sesión para descargar el reporte.</p>
+
+    <div>
+      <label for="username">Usuario</label>
+      <input type="text" id="username" autocomplete="username" />
+    </div>
+
+    <div style="margin-top: 10px;">
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" autocomplete="current-password" />
+    </div>
+
+    <button id="loginBtn" class="btn-primary btn-full">Iniciar sesión</button>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <!-- REPORTE -->
+  <section id="reportCard" class="card hidden">
+    <h1 class="title">Descargar Reporte RAC</h1>
+    <p class="subtitle">Selecciona un rango de fechas y se generará el Excel.</p>
+    <p class="small-subtitle">Máximo permitido: 1 o 2 días por consulta.</p>
+
+    <div class="grid-2">
+      <div>
+        <label for="from">Desde</label>
+        <input type="date" id="from" />
+      </div>
+      <div>
+        <label for="to">Hasta</label>
+        <input type="date" id="to" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnDownload" class="btn-primary">Generar y Descargar Excel</button>
+      <button id="btnToday" class="btn-secondary" type="button">Hoy</button>
+    </div>
+
+    <button id="btnLogout" class="btn-secondary btn-full" type="button">Cerrar sesión</button>
+    <div id="reportMsg" class="msg"></div>
+  </section>
+
+  <script>
+    const loginCard = document.getElementById("loginCard");
+    const reportCard = document.getElementById("reportCard");
+
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginMsg = document.getElementById("loginMsg");
+
+    const fromInput = document.getElementById("from");
+    const toInput = document.getElementById("to");
+    const btnDownload = document.getElementById("btnDownload");
+    const btnToday = document.getElementById("btnToday");
+    const btnLogout = document.getElementById("btnLogout");
+    const reportMsg = document.getElementById("reportMsg");
+
+    function setMsg(el, text, type = "") {
+      el.textContent = text;
+      el.className = "msg " + type;
+    }
+
+    function todayStr() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function parseYMDToUTC(value) {
+      const [y, m, d] = value.split("-").map(Number);
+      return Date.UTC(y, m - 1, d);
+    }
+
+    function daysInclusive(from, to) {
+      const msPerDay = 24 * 60 * 60 * 1000;
+      const diff = Math.floor((parseYMDToUTC(to) - parseYMDToUTC(from)) / msPerDay);
+      return diff + 1;
+    }
+
+    function setDefaultDates() {
+      const t = todayStr();
+      fromInput.value = t;
+      toInput.value = t;
+      syncToConstraints();
+    }
+
+    function syncToConstraints() {
+      const from = fromInput.value;
+      if (!from) return;
+
+      const base = new Date(from + "T00:00:00");
+      if (Number.isNaN(base.getTime())) return;
+
+      // máximo 2 días inclusivos => to puede ser from o from+1
+      const maxTo = new Date(base.getTime() + 24 * 60 * 60 * 1000);
+      const y = maxTo.getFullYear();
+      const m = String(maxTo.getMonth() + 1).padStart(2, "0");
+      const d = String(maxTo.getDate()).padStart(2, "0");
+
+      toInput.min = from;
+      toInput.max = `${y}-${m}-${d}`;
+
+      if (!toInput.value || toInput.value < from) toInput.value = from;
+      if (toInput.value > toInput.max) toInput.value = toInput.max;
+    }
+
+    async function checkAuthAndRender() {
+      try {
+        const res = await fetch("/api/auth/me", { credentials: "same-origin" });
+        if (res.ok) {
+          loginCard.classList.add("hidden");
+          reportCard.classList.remove("hidden");
+          setDefaultDates();
+        } else {
+          reportCard.classList.add("hidden");
+          loginCard.classList.remove("hidden");
+          setMsg(loginMsg, "", "");
+          setMsg(reportMsg, "", "");
+        }
+      } catch {
+        reportCard.classList.add("hidden");
+        loginCard.classList.remove("hidden");
+      }
+    }
+
+    async function doLogin() {
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        setMsg(loginMsg, "Ingresa usuario y contraseña.", "error");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      setMsg(loginMsg, "Validando...", "");
+
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setMsg(loginMsg, data.error || "Credenciales inválidas.", "error");
+          return;
+        }
+
+        passwordInput.value = "";
+        setMsg(loginMsg, "Login correcto.", "ok");
+        await checkAuthAndRender();
+      } catch {
+        setMsg(loginMsg, "Error de conexión con el servidor.", "error");
+      } finally {
+        loginBtn.disabled = false;
+      }
+    }
+
+    async function doLogout() {
+      btnLogout.disabled = true;
+      try {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+      } catch {}
+      btnLogout.disabled = false;
+      await checkAuthAndRender();
+    }
+
+    async function downloadReport() {
+      const from = fromInput.value;
+      const to = toInput.value;
+
+      if (!from || !to) {
+        setMsg(reportMsg, "Selecciona ambas fechas.", "error");
+        return;
+      }
+
+      if (from > to) {
+        setMsg(reportMsg, "La fecha inicial no puede ser mayor a la final.", "error");
+        return;
+      }
+
+      const days = daysInclusive(from, to);
+      if (days > 2) {
+        setMsg(reportMsg, "Solo se permite consultar 1 o 2 días.", "error");
+        return;
+      }
+
+      btnDownload.disabled = true;
+      setMsg(reportMsg, "Generando archivo, espera...", "");
+
+      try {
+        const endpoint = `/api/reporte/rac?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
+        const res = await fetch(endpoint, { credentials: "same-origin" });
+
+        if (!res.ok) {
+          let errorMsg = "No se pudo generar el reporte.";
+          try {
+            const data = await res.json();
+            errorMsg = data.error || errorMsg;
+          } catch {}
+
+          if (res.status === 401) {
+            setMsg(reportMsg, "Sesión expirada. Inicia sesión de nuevo.", "error");
+            await checkAuthAndRender();
+            return;
+          }
+
+          setMsg(reportMsg, errorMsg, "error");
+          return;
+        }
+
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        const filename = `reporte_rac_${from}_a_${to}.xlsx`;
+
+        const objectUrl = URL.createObjectURL(blob);
+        a.href = objectUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(objectUrl);
+
+        setMsg(reportMsg, "Excel descargado correctamente.", "ok");
+      } catch {
+        setMsg(reportMsg, "Error de conexión con el servidor.", "error");
+      } finally {
+        btnDownload.disabled = false;
+      }
+    }
+
+    // Eventos
+    loginBtn.addEventListener("click", doLogin);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") doLogin();
+    });
+
+    fromInput.addEventListener("change", () => {
+      syncToConstraints();
+      setMsg(reportMsg, "", "");
+    });
+
+    toInput.addEventListener("change", () => {
+      setMsg(reportMsg, "", "");
+    });
+
+    btnToday.addEventListener("click", () => {
+      const t = todayStr();
+      fromInput.value = t;
+      toInput.value = t;
+      syncToConstraints();
+      setMsg(reportMsg, "Rango ajustado a hoy.", "ok");
+    });
+
+    btnDownload.addEventListener("click", downloadReport);
+    btnLogout.addEventListener("click", doLogout);
+
+    // Init
+    checkAuthAndRender();
+  </script>
+</body>
+</html>
