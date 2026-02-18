@@ -401,6 +401,7 @@ const server = http.createServer(async (req, res) => {
           s.num_cont_paq,
           s.nom_deu,
           r.tel_cont,
+          r.cod_res,
           r.nom_agen,
           r.fech_prom,
           r.monto_prom,
