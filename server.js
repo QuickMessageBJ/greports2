@@ -398,6 +398,7 @@ const server = http.createServer(async (req, res) => {
         SELECT
           s.num_sub,
           s.tienda,
+          s.region,
           s.num_cont_paq,
           s.nom_deu,
           r.tel_cont,
@@ -430,6 +431,7 @@ const server = http.createServer(async (req, res) => {
         ws.columns = [
           { header: "num_sub", key: "num_sub" },
           { header: "tienda", key: "tienda" },
+          { header: "region", key: "region" },
           { header: "num_cont_paq", key: "num_cont_paq" },
           { header: "nom_deu", key: "nom_deu" },
           { header: "tel_cont", key: "tel_cont" },
@@ -445,6 +447,7 @@ const server = http.createServer(async (req, res) => {
           ws.addRow({
             num_sub: r.num_sub ?? "",
             tienda: r.tienda ?? "",
+            region: r.region ?? "",
             num_cont_paq: r.num_cont_paq ?? "",
             nom_deu: r.nom_deu ?? "",
             tel_cont: r.tel_cont != null ? String(r.tel_cont) : "",
